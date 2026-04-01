@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitbite — Fuel Your Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d' },
+            dark: { 50:'#fafafa',100:'#f5f5f5',200:'#e5e5e5',300:'#d4d4d4',400:'#a3a3a3',500:'#737373',600:'#525252',700:'#404040',800:'#262626',900:'#171717',950:'#0a0a0a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fafafa; overflow-x: hidden; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #22c55e40; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #22c55e80; }
+
+    /* Glassmorphism */
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-light { background: rgba(255,255,255,0.08); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12); }
+    .glass-green { background: rgba(34,197,94,0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(34,197,94,0.15); }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes fadeInLeft {
+      0% { opacity: 0; transform: translateX(-40px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+    @keyframes fadeInRight {
+      0% { opacity: 0; transform: translateX(40px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(34,197,94,0.3), 0 0 60px rgba(34,197,94,0.1); }
+      50% { box-shadow: 0 0 30px rgba(34,197,94,0.5), 0 0 80px rgba(34,197,94,0.2); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-8px) rotate(1deg); }
+      66% { transform: translateY(4px) rotate(-1deg); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes countdown-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-5%, -10%); }
+      30% { transform: translate(3%, -15%); }
+      50% { transform: translate(12%, 9%); }
+      70% { transform: translate(9%, 4%); }
+      90% { transform: translate(-1%, 7%); }
+    }
+
+    .animate-on-scroll { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(6px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .animate-on-scroll.from-left { transform: translateX(-40px) scale(0.97); }
+    .animate-on-scroll.from-left.visible { transform: translateX(0) scale(1); }
+    .animate-on-scroll.from-right { transform: translateX(40px) scale(0.97); }
+    .animate-on-scroll.from-right.visible { transform: translateX(0) scale(1); }
+    .animate-on-scroll.scale-in { transform: scale(0.85); filter: blur(4px); }
+    .animate-on-scroll.scale-in.visible { transform: scale(1); filter: blur(0); }
+
+    .hero-loaded { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-loaded-delay-1 { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; opacity: 0; }
+    .hero-loaded-delay-2 { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; }
+    .hero-loaded-delay-3 { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards; opacity: 0; }
+
+    .product-card { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .product-card:hover { transform: translateY(-12px) scale(1.02); }
+    .product-card:hover .product-img { transform: scale(1.08) rotate(2deg); }
+    .product-card:hover .product-glow { opacity: 1; }
+    .product-img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .product-glow { opacity: 0; transition: opacity 0.5s ease; }
+
+    .btn-primary { position: relative; overflow: hidden; transition: all 0.3s ease; }
+    .btn-primary::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px -8px rgba(34,197,94,0.5); }
+
+    .btn-white { position: relative; overflow: hidden; transition: all 0.3s ease; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 40px -8px rgba(255,255,255,0.2); background: #ffffff; }
+
+    .marquee-track { animation: marquee 30s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Film grain overlay */
+    .grain::after {
+      content: ''; position: absolute; inset: -50%; width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      animation: grain 8s steps(10) infinite; pointer-events: none; z-index: 1;
+    }
+
+    .star-rating { color: #22c55e; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      transform: translateY(120%) scale(0.9); opacity: 0;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateY(0) scale(1); opacity: 1; }
+
+    /* Nav shrink */
+    .nav-scrolled { padding-top: 12px !important; padding-bottom: 12px !important; background: rgba(10,10,10,0.9) !important; }
+
+    .countdown-box { animation: countdown-pulse 2s ease-in-out infinite; }
+
+    .influencer-badge {
+      background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(34,197,94,0.05));
+      border: 1px solid rgba(34,197,94,0.3);
+    }
+  </style>
+</head>
+<body class="font-inter antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast glass-light rounded-2xl px-6 py-4 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center">
+      <span class="iconify text-brand-400 text-lg" data-icon="lucide:check"></span>
+    </div>
+    <span id="toast-msg" class="text-sm font-medium text-white">Added to cart!</span>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5" style="background: transparent;">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+          <span class="iconify text-white text-lg" data-icon="lucide:zap"></span>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white">Fit<span class="text-brand-400">bite</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#products" class="text-sm font-medium text-dark-400 hover:text-white transition-colors duration-200">Products</a>
+        <a href="#features" class="text-sm font-medium text-dark-400 hover:text-white transition-colors duration-200">Benefits</a>
+        <a href="#reviews" class="text-sm font-medium text-dark-400 hover:text-white transition-colors duration-200">Reviews</a>
+        <a href="#subscribe" class="text-sm font-medium text-dark-400 hover:text-white transition-colors duration-200">Subscribe</a>
+      </div>
+
+      <!-- CTA + Cart -->
+      <div class="flex items-center gap-4">
+        <button id="cart-btn" class="relative w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200">
+          <span class="iconify text-white text-lg" data-icon="lucide:shopping-bag"></span>
+          <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-brand-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center opacity-0 transition-all duration-300 scale-0">0</span>
+        </button>
+        <a href="#products" class="hidden md:flex btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl">
+          Shop Now
+        </a>
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <span class="iconify text-white text-lg" data-icon="lucide:menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden px-6 pt-4 pb-6">
+      <div class="glass rounded-2xl p-4 flex flex-col gap-1">
+        <a href="#products" class="mobile-link text-sm font-medium text-dark-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl transition-all">Products</a>
+        <a href="#features" class="mobile-link text-sm font-medium text-dark-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl transition-all">Benefits</a>
+        <a href="#reviews" class="mobile-link text-sm font-medium text-dark-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl transition-all">Reviews</a>
+        <a href="#subscribe" class="mobile-link text-sm font-medium text-dark-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-xl transition-all">Subscribe</a>
+        <a href="#products" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-4 py-3 rounded-xl text-center mt-2">Shop Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== LIMITED TIME OFFER BANNER ========== -->
+  <div class="fixed top-[72px] left-0 right-0 z-40 overflow-hidden" style="background: linear-gradient(90deg, #14532d, #166534, #14532d);">
+    <div class="marquee-track flex items-center gap-8 py-2 whitespace-nowrap" style="width: max-content;">
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:flame"></span> FLASH SALE — 30% OFF ALL PRODUCTS
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:clock"></span> ENDS IN 48 HOURS
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:truck"></span> FREE SHIPPING ON ORDERS $40+
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:gift"></span> USE CODE: FITBITE30
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:flame"></span> FLASH SALE — 30% OFF ALL PRODUCTS
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:clock"></span> ENDS IN 48 HOURS
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:truck"></span> FREE SHIPPING ON ORDERS $40+
+      </span>
+      <span class="text-brand-400">•</span>
+      <span class="text-xs font-semibold text-brand-200 flex items-center gap-2">
+        <span class="iconify" data-icon="lucide:gift"></span> USE CODE: FITBITE30
+      </span>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden grain">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/fitbite-hero-gym/1920/1080.jpg" alt="Fitness Lifestyle"
+           class="w-full h-full object-cover" loading="eager">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-950/80 via-dark-950/60 to-dark-950"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-dark-950/90 via-transparent to-dark-950/70"></div>
+    </div>
+
+    <!-- Green ambient glow -->
+    <div class="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-brand-500/15 rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-brand-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center pt-32 pb-20">
+      <!-- Badge -->
+      <div class="hero-loaded inline-flex items-center gap-2 glass-green rounded-full px-5 py-2 mb-8">
+        <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+        <span class="text-xs font-semibold text-brand-300 uppercase tracking-wider">New Collection 2025</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-loaded-delay-1 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-6">
+        <span class="text-white">Fuel Your</span><br>
+        <span class="bg-gradient-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent">Fitness</span>
+        <span class="text-white"> with</span><br>
+        <span class="text-white">Fit<span class="text-brand-400">bite</span></span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="hero-loaded-delay-2 text-lg sm:text-xl md:text-2xl font-light text-dark-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Healthy, tasty, and performance-driven snacks<br class="hidden sm:block"> crafted for those who never settle.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-loaded-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#products" class="btn-primary bg-brand-500 text-white text-base font-semibold px-8 py-4 rounded-2xl flex items-center gap-2" style="animation: pulse-glow 3s ease-in-out infinite;">
+          Shop Now
+          <span class="iconify text-lg" data-icon="lucide:arrow-right"></span>
+        </a>
+        <a href="#features" class="btn-white bg-white/10 text-white text-base font-semibold px-8 py-4 rounded-2xl border border-white/10 flex items-center gap-2 hover:bg-white/15">
+          <span class="iconify text-lg" data-icon="lucide:play-circle"></span>
+          Watch Story
+        </a>
+      </div>
+
+      <!-- Trust indicators -->
+      <div class="hero-loaded-delay-3 flex flex-wrap items-center justify-center gap-6 mt-14 text-dark-500 text-sm">
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-2">
+            <img src="https://picsum.photos/seed/user1/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-dark-950" alt="">
+            <img src="https://picsum.photos/seed/user2/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-dark-950" alt="">
+            <img src="https://picsum.photos/seed/user3/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-dark-950" alt="">
+            <img src="https://picsum.photos/seed/user4/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-dark-950" alt="">
+          </div>
+          <span>50K+ Happy Customers</span>
+        </div>
+        <div class="hidden sm:block w-px h-4 bg-dark-700"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="iconify text-brand-400" data-icon="lucide:star"></span>
+          <span>4.9/5 Rating</span>
+        </div>
+        <div class="hidden sm:block w-px h-4 bg-dark-700"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="iconify text-brand-400" data-icon="lucide:shield-check"></span>
+          <span>100% Natural</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+      <span class="text-[10px] uppercase tracking-[0.2em] text-dark-500 font-medium">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-dark-600 flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-brand-400 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BRAND MARQUEE ========== -->
+  <section class="py-10 border-y border-dark-800/50 overflow-hidden">
+    <div class="marquee-track flex items-center gap-16 text-dark-600" style="width: max-content;">
+      <span class="text-sm font-semibold uppercase tracking-[0.2em] whitespace-nowrap">As Seen In</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Men's Health</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">GQ Fitness</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Shape</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Muscle & Fitness</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Runner's World</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Healthline</span>
+      <span class="text-sm font-semibold uppercase tracking-[0.2em] whitespace-nowrap">As Seen In</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Men's Health</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">GQ Fitness</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Shape</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Muscle & Fitness</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Runner's World</span>
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap opacity-40">Healthline</span>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS SECTION ========== -->
+  <section id="products" class="relative py-24 md:py-32 overflow-hidden">
+    <!-- Ambient glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-500/8 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="inline-flex items-center gap-2 glass-green rounded-full px-4 py-1.5 mb-6">
+          <span class="iconify text-brand-400 text-sm" data-icon="lucide:package"></span>
+          <span class="text-[11px] font-semibold text-brand-300 uppercase tracking-wider">Best Sellers</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4">
+          Snacks That <span class="bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">Perform</span>
+        </h2>
+        <p class="text-dark-400 text-lg max-w-xl mx-auto">Every bite is engineered for fuel, flavor, and results.</p>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+        <!-- Product 1 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 0ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 left-4 z-20">
+              <span class="bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Best Seller</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/protein-bar-choco/400/400.jpg" alt="Protein Bar" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(2.4k)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Chocolate Protein Bar</h3>
+            <p class="text-sm text-dark-400 mb-4">20g Protein · 180 Cal · Gluten Free</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$29</span>
+                <span class="text-sm text-dark-500 line-through">$39</span>
+              </div>
+              <button onclick="addToCart('Chocolate Protein Bar')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 100ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 left-4 z-20">
+              <span class="bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">New</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/energy-bites-berry/400/400.jpg" alt="Energy Bites" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400/40 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(1.8k)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Berry Energy Bites</h3>
+            <p class="text-sm text-dark-400 mb-4">12g Protein · 120 Cal · No Added Sugar</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$24</span>
+                <span class="text-sm text-dark-500 line-through">$32</span>
+              </div>
+              <button onclick="addToCart('Berry Energy Bites')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 200ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 left-4 z-20">
+              <span class="bg-purple-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Popular</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/peanut-bar-crunch/400/400.jpg" alt="Peanut Butter Bar" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(3.1k)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Peanut Butter Crunch</h3>
+            <p class="text-sm text-dark-400 mb-4">25g Protein · 200 Cal · Keto Friendly</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$32</span>
+                <span class="text-sm text-dark-500 line-through">$42</span>
+              </div>
+              <button onclick="addToCart('Peanut Butter Crunch')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 0ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/matcha-bites-green/400/400.jpg" alt="Matcha Bites" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400/40 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(987)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Matcha Energy Bites</h3>
+            <p class="text-sm text-dark-400 mb-4">10g Protein · 95 Cal · Superfood Blend</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$22</span>
+                <span class="text-sm text-dark-500 line-through">$28</span>
+              </div>
+              <button onclick="addToCart('Matcha Energy Bites')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 100ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 left-4 z-20">
+              <span class="bg-red-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Low Cal</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/vanilla-wafer-fit/400/400.jpg" alt="Vanilla Crisp" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(1.5k)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Vanilla Crisp Bar</h3>
+            <p class="text-sm text-dark-400 mb-4">15g Protein · 140 Cal · Low Sugar</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$26</span>
+                <span class="text-sm text-dark-500 line-through">$34</span>
+              </div>
+              <button onclick="addToCart('Vanilla Crisp Bar')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card animate-on-scroll glass rounded-3xl overflow-hidden group cursor-pointer" style="transition-delay: 200ms;">
+          <div class="relative overflow-hidden">
+            <div class="product-glow absolute inset-0 bg-gradient-to-b from-brand-500/10 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-4 left-4 z-20">
+              <span class="bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Bundle</span>
+            </div>
+            <div class="absolute top-4 right-4 z-20">
+              <button class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all" onclick="event.stopPropagation(); toggleWishlist(this)">
+                <span class="iconify text-white text-sm" data-icon="lucide:heart"></span>
+              </button>
+            </div>
+            <div class="aspect-square bg-gradient-to-br from-dark-800 to-dark-900 flex items-center justify-center p-8">
+              <img src="https://picsum.photos/seed/variety-pack-snack/400/400.jpg" alt="Variety Pack" class="product-img w-full h-full object-cover rounded-2xl">
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-1 mb-2">
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+              <span class="text-[11px] text-dark-500 ml-1">(4.2k)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Ultimate Variety Pack</h3>
+            <p class="text-sm text-dark-400 mb-4">12 Bars · All Flavors · Best Value</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-black text-white">$59</span>
+                <span class="text-sm text-dark-500 line-through">$89</span>
+                <span class="text-xs font-bold text-brand-400">SAVE 34%</span>
+              </div>
+              <button onclick="addToCart('Ultimate Variety Pack')" class="btn-primary bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+                Add <span class="iconify" data-icon="lucide:plus"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View All -->
+      <div class="text-center mt-12 animate-on-scroll">
+        <a href="#" class="inline-flex items-center gap-2 text-brand-400 font-semibold hover:text-brand-300 transition-colors group">
+          View All Products
+          <span class="iconify transition-transform group-hover:translate-x-1" data-icon="lucide:arrow-right"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES SECTION ========== -->
+  <section id="features" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-dark-950 via-dark-900/50 to-dark-950"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="inline-flex items-center gap-2 glass-green rounded-full px-4 py-1.5 mb-6">
+          <span class="iconify text-brand-400 text-sm" data-icon="lucide:sparkles"></span>
+          <span class="text-[11px] font-semibold text-brand-300 uppercase tracking-wider">Why Fitbite</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4">
+          Engineered for <span class="bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">Excellence</span>
+        </h2>
+        <p class="text-dark-400 text-lg max-w-xl mx-auto">Every ingredient is chosen with purpose. Every bite delivers results.</p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:flame"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">High Protein</h3>
+          <p class="text-dark-400 leading-relaxed">Up to 25g of premium whey and plant protein per serving to fuel muscle recovery and growth.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500" style="transition-delay: 100ms;">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:leaf"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">100% Natural</h3>
+          <p class="text-dark-400 leading-relaxed">No artificial flavors, colors, or preservatives. Just clean, real food ingredients you can trust.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500" style="transition-delay: 200ms;">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:scale"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Low Calorie</h3>
+          <p class="text-dark-400 leading-relaxed">Smart macros designed for weight management without sacrificing taste or satisfaction.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500" style="transition-delay: 0ms;">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:wheat-off"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Gluten Free</h3>
+          <p class="text-dark-400 leading-relaxed">Certified gluten-free options for those with dietary sensitivities. Inclusive nutrition for all.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500" style="transition-delay: 100ms;">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:award"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Lab Tested</h3>
+          <p class="text-dark-400 leading-relaxed">Third-party tested for purity and potency. Every batch meets the highest quality standards.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="animate-on-scroll glass rounded-3xl p-8 group hover:bg-white/[0.07] transition-all duration-500" style="transition-delay: 200ms;">
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <span class="iconify text-brand-400 text-2xl" data-icon="lucide:recycle"></span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Eco Packaging</h3>
+          <p class="text-dark-400 leading-relaxed">Sustainable, compostable packaging. Great snacks shouldn't cost the planet.</p>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="mt-16 glass rounded-3xl p-8 md:p-10 animate-on-scroll">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="text-3xl md:text-4xl font-black text-brand-400 mb-1">50K+</div>
+            <div class="text-sm text-dark-500 font-medium">Happy Customers</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-black text-brand-400 mb-1">4.9</div>
+            <div class="text-sm text-dark-500 font-medium">Average Rating</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-black text-brand-400 mb-1">2M+</div>
+            <div class="text-sm text-dark-500 font-medium">Bars Sold</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-black text-brand-400 mb-1">0</div>
+            <div class="text-sm text-dark-500 font-medium">Artificial Ingredients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INFLUENCER / SOCIAL PROOF SECTION ========== -->
+  <section id="reviews" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Left: Influencer Image -->
+        <div class="animate-on-scroll from-left relative">
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/5]">
+            <img src="https://picsum.photos/seed/fitness-model-portrait/800/1000.jpg" alt="Fitness Model" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-dark-950/20"></div>
+            <!-- Floating badge -->
+            <div class="absolute bottom-6 left-6 right-6 glass-light rounded-2xl p-5" style="animation: float 6s ease-in-out infinite;">
+              <div class="flex items-center gap-3 mb-3">
+                <img src="https://picsum.photos/seed/influencer-avatar/60/60.jpg" alt="Sarah Chen" class="w-11 h-11 rounded-full border-2 border-brand-500/50">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-white">Sarah Chen</span>
+                    <span class="iconify text-blue-400 text-sm" data-icon="lucide:badge-check"></span>
+                  </div>
+                  <span class="text-xs text-dark-400">@sarahfits · 1.2M followers</span>
+                </div>
+              </div>
+              <p class="text-sm text-dark-200 leading-relaxed">"Fitbite is the only protein bar I genuinely crave. The taste is unreal and the macros are perfect for my cut. 🙌"</p>
+            </div>
+          </div>
+          <!-- Decorative elements -->
+          <div class="absolute -top-4 -right-4 w-24 h-24 bg-brand-500/20 rounded-full blur-2xl"></div>
+          <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-brand-600/15 rounded-full blur-2xl"></div>
+        </div>
+
+        <!-- Right: Reviews -->
+        <div class="animate-on-scroll from-right">
+          <div class="inline-flex items-center gap-2 glass-green rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-brand-400 text-sm" data-icon="lucide:message-circle"></span>
+            <span class="text-[11px] font-semibold text-brand-300 uppercase tracking-wider">Real Reviews</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+            Loved by <span class="bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">Athletes</span>
+          </h2>
+          <p class="text-dark-400 text-lg mb-10">Don't take our word for it — hear from the community that fuels with Fitbite every day.</p>
+
+          <!-- Review Cards -->
+          <div class="space-y-4">
+            <!-- Review 1 -->
+            <div class="glass rounded-2xl p-5 hover:bg-white/[0.06] transition-all duration-300">
+              <div class="flex items-center gap-3 mb-3">
+                <img src="https://picsum.photos/seed/reviewer1/48/48.jpg" alt="" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-white">Marcus J.</span>
+                    <div class="flex gap-0.5">
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-dark-500">Verified Buyer · 3 weeks ago</span>
+                </div>
+              </div>
+              <p class="text-sm text-dark-300 leading-relaxed">"Finally a protein bar that doesn't taste like cardboard. The peanut butter crunch is my go-to post-workout. I've ordered 5 times already."</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="glass rounded-2xl p-5 hover:bg-white/[0.06] transition-all duration-300">
+              <div class="flex items-center gap-3 mb-3">
+                <img src="https://picsum.photos/seed/reviewer2/48/48.jpg" alt="" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-white">Emily R.</span>
+                    <div class="flex gap-0.5">
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-dark-500">Verified Buyer · 1 week ago</span>
+                </div>
+              </div>
+              <p class="text-sm text-dark-300 leading-relaxed">"As a marathon runner, I need clean fuel. These energy bites give me sustained energy without the crash. Plus the packaging is eco-friendly 🌱"</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="glass rounded-2xl p-5 hover:bg-white/[0.06] transition-all duration-300">
+              <div class="flex items-center gap-3 mb-3">
+                <img src="https://picsum.photos/seed/reviewer3/48/48.jpg" alt="" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-white">David K.</span>
+                    <div class="flex gap-0.5">
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400 text-xs" data-icon="lucide:star"></span>
+                      <span class="iconify text-brand-400/40 text-xs" data-icon="lucide:star"></span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-dark-500">Verified Buyer · 5 days ago</span>
+                </div>
+              </div>
+              <p class="text-sm text-dark-300 leading-relaxed">"The variety pack is insane value. Got 12 bars for $59 — that's less than $5 each. Tastes better than bars that cost twice as much."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMAIL SUBSCRIPTION SECTION ========== -->
+  <section id="subscribe" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-950 via-brand-900/10 to-dark-950"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-brand-500/10 rounded-full blur-[150px] pointer-events-none"></div>
+    </div>
+
+    <div class="relative max-w-3xl mx-auto px-6 text-center">
+      <div class="animate-on-scroll scale-in glass-light rounded-[2.5rem] p-10 md:p-16">
+        <!-- Icon -->
+        <div class="w-16 h-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mx-auto mb-8">
+          <span class="iconify text-brand-400 text-3xl" data-icon="lucide:mail"></span>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">
+          Get <span class="bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">10% Off</span> Your First Order
+        </h2>
+        <p class="text-dark-400 text-lg mb-10 max-w-lg mx-auto">Join 50,000+ fitness enthusiasts. Get exclusive deals, new flavor drops, and workout tips delivered weekly.</p>
+
+        <!-- Email Form -->
+        <form id="email-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="handleSubscribe(event)">
+          <div class="flex-1 relative">
+            <span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-dark-500" data-icon="lucide:mail"></span>
+            <input type="email" id="email-input" placeholder="Enter your email" required
+                   class="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-4 text-sm text-white placeholder-dark-500 focus:outline-none focus:border-brand-500/50 focus:bg-white/[0.07] transition-all duration-300">
+          </div>
+          <button type="submit" class="btn-primary bg-brand-500 text-white font-semibold px-8 py-4 rounded-xl whitespace-nowrap flex items-center justify-center gap-2">
+            Get 10% Off
+            <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </button>
+        </form>
+
+        <!-- Trust -->
+        <div class="flex items-center justify-center gap-6 mt-6 text-dark-500 text-xs">
+          <span class="flex items-center gap-1.5">
+            <span class="iconify" data-icon="lucide:shield-check"></span> No spam ever
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="iconify" data-icon="lucide:zap"></span> Instant delivery
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="iconify" data-icon="lucide:x"></span> Unsubscribe anytime
+          </span>
+        </div>
+
+        <!-- Success message (hidden) -->
+        <div id="subscribe-success" class="hidden mt-6">
+          <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-5 py-2.5">
+            <span class="iconify text-brand-400" data-icon="lucide:check-circle"></span>
+            <span class="text-sm font-medium text-brand-300">Welcome! Check your inbox for your 10% code 🎉</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONVERSION CTA SECTION ========== -->
+  <section class="relative py-24 md:py-32 overflow-hidden grain">
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/fitbite-cta-dark-gym/1920/800.jpg" alt="" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-950 via-dark-950/85 to-dark-950"></div>
+      <div class="absolute inset-0 bg-brand-500/5"></div>
+    </div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/15 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <div class="animate-on-scroll">
+        <!-- Countdown -->
+        <div class="inline-flex items-center gap-3 glass-green rounded-full px-5 py-2.5 mb-8">
+          <span class="iconify text-brand-400" data-icon="lucide:timer"></span>
+          <span class="text-sm font-semibold text-brand-300">Flash Sale Ends In:</span>
+          <div class="flex items-center gap-1.5">
+            <span id="hours" class="countdown-box bg-brand-500/20 text-brand-200 font-bold text-sm px-2 py-0.5 rounded-md">47</span>
+            <span class="text-brand-500 font-bold">:</span>
+            <span id="minutes" class="countdown-box bg-brand-500/20 text-brand-200 font-bold text-sm px-2 py-0.5 rounded-md">59</span>
+            <span class="text-brand-500 font-bold">:</span>
+            <span id="seconds" class="countdown-box bg-brand-500/20 text-brand-200 font-bold text-sm px-2 py-0.5 rounded-md">59</span>
+          </div>
+        </div>
+
+        <h2 class="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight mb-6 leading-[0.95]">
+          Start Your Fitness<br>
+          <span class="bg-gradient-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent">Journey Today</span>
+        </h2>
+
+        <p class="text-dark-300 text-lg md:text-xl max-w-2xl mx-auto mb-4">
+          30% off everything. Free shipping on orders $40+. Use code <span class="text-brand-400 font-bold">FITBITE30</span> at checkout.
+        </p>
+
+        <!-- Guarantee badges -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+          <span class="inline-flex items-center gap-1.5 text-xs text-dark-400 font-medium">
+            <span class="iconify text-brand-400" data-icon="lucide:truck"></span> Free Shipping
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-dark-400 font-medium">
+            <span class="iconify text-brand-400" data-icon="lucide:rotate-ccw"></span> 30-Day Returns
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-dark-400 font-medium">
+            <span class="iconify text-brand-400" data-icon="lucide:shield-check"></span> Money-Back Guarantee
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#products" class="btn-primary bg-brand-500 text-white text-lg font-bold px-10 py-5 rounded-2xl flex items-center gap-2.5" style="animation: pulse-glow 3s ease-in-out infinite;">
+            Shop the Sale
+            <span class="iconify text-xl" data-icon="lucide:arrow-right"></span>
+          </a>
+        </div>
+
+        <!-- Payment icons -->
+        <div class="flex items-center justify-center gap-4 mt-10 opacity-40">
+          <span class="iconify text-2xl text-white" data-icon="lucide:credit-card"></span>
+          <span class="text-xs font-semibold text-dark-400 uppercase tracking-wider">Secure Checkout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative border-t border-dark-800/50">
+    <div class="max-w-7xl mx-auto px-6 py-16 md:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-4 lg:col-span-2">
+          <a href="#" class="flex items-center gap-2.5 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center">
+              <span class="iconify text-white text-lg" data-icon="lucide:zap"></span>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-white">Fit<span class="text-brand-400">bite</span></span>
+          </a>
+          <p class="text-dark-500 text-sm leading-relaxed max-w-xs mb-6">Premium fitness snacks engineered for performance. Clean ingredients, bold flavors, real results.</p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200 group">
+              <span class="iconify text-dark-400 group-hover:text-white transition-colors text-lg" data-icon="lucide:instagram"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200 group">
+              <span class="iconify text-dark-400 group-hover:text-white transition-colors text-lg" data-icon="lucide:twitter"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200 group">
+              <span class="iconify text-dark-400 group-hover:text-white transition-colors text-lg" data-icon="lucide:youtube"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200 group">
+              <span class="iconify text-dark-400 group-hover:text-white transition-colors text-lg" data-icon="lucide:facebook"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all duration-200 group">
+              <span class="iconify text-dark-400 group-hover:text-white transition-colors text-lg" data-icon="lucide:linkedin"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5">Shop</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Protein Bars</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Energy Bites</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Variety Packs</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Gift Cards</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">New Arrivals</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Our Story</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Ingredients</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Sustainability</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Press</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5">Support</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Help Center</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Shipping Info</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Returns</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="text-sm text-dark-500 hover:text-white transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 border-t border-dark-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-dark-600">© 2025 Fitbite. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-xs text-dark-600 hover:text-dark-400 transition-colors">Terms</a>
+          <a href="#" class="text-xs text-dark-600 hover:text-dark-400 transition-colors">Privacy</a>
+          <a href="#" class="text-xs text-dark-600 hover:text-dark-400 transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ===== Scroll Animation Observer =====
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.style.transitionDelay || '0ms';
+          entry.target.style.transitionDelay = delay;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // ===== Navbar Scroll Effect =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 80) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+      lastScroll = scrollY;
+    });
+
+    // ===== Mobile Menu =====
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+    mobileMenuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden', !menuOpen);
+      mobileMenuBtn.querySelector('.iconify').setAttribute('data-icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.querySelector('.iconify').setAttribute('data-icon', 'lucide:menu');
+      });
+    });
+
+    // ===== Cart Functionality =====
+    let cartItems = 0;
+    const cartCount = document.getElementById('cart-count');
+
+    function addToCart(productName) {
+      cartItems++;
+      cartCount.textContent = cartItems;
+      cartCount.style.opacity = '1';
+      cartCount.style.transform = 'scale(1)';
+      // Bounce animation
+      cartCount.style.transform = 'scale(1.3)';
+      setTimeout(() => { cartCount.style.transform = 'scale(1)'; }, 200);
+      showToast(`${productName} added to cart!`);
+    }
+
+    // ===== Toast System =====
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimeout;
+
+    function showToast(message) {
+      clearTimeout(toastTimeout);
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // ===== Wishlist Toggle =====
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector('.iconify');
+      const isActive = icon.getAttribute('data-icon') === 'lucide:heart-off';
+      if (isActive) {
+        icon.setAttribute('data-icon', 'lucide:heart');
+        btn.style.background = '';
+        showToast('Removed from wishlist');
+      } else {
+        icon.setAttribute('data-icon', 'lucide:heart-off');
+        btn.style.background = 'rgba(239,68,68,0.2)';
+        showToast('Added to wishlist ❤️');
+      }
+    }
+
+    // ===== Email Subscription =====
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value;
+      if (email) {
+        document.getElementById('email-form').style.display = 'none';
+        document.getElementById('subscribe-success').classList.remove('hidden');
+        showToast('Welcome to Fitbite! 🎉');
+      }
+    }
+
+    // ===== Countdown Timer =====
+    let totalSeconds = 47 * 3600 + 59 * 60 + 59;
+    function updateCountdown() {
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+      if (totalSeconds > 0) totalSeconds--;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ===== Cart Button =====
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      if (cartItems === 0) {
+        showToast('Your cart is empty — start shopping!');
+      } else {
+        showToast(`You have ${cartItems} item${cartItems > 1 ? 's' : ''} in your cart`);
+      }
+    });
+
+    // ===== Smooth Scroll for anchor links =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 120;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
